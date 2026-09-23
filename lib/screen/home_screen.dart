@@ -93,53 +93,61 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: 15),
             Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(18.0),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    Color(0xFFe9ddc1),
-                    Color(0xFFe7c880),
-                    Color(0xFFa1c181),
-                    Theme.of(context).colorScheme.secondary,
-                  ],
-                  transform: const GradientRotation(
-                    45 * 3.1415927 / 180,
-                  ), // Rotate the gradient by 45 degrees
-                ),
-                borderRadius: BorderRadius.circular(18.0),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.shade400,
-                    spreadRadius: 2,
-                    blurRadius: 5,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-              ),
+              color: Colors.grey.shade100,
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Total Spent',
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Theme.of(context).colorScheme.onSurface,
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(18.0),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Color(0xFFe9ddc1),
+                          Color(0xFFe7c880),
+                          Color(0xFFa1c181),
+                          Theme.of(context).colorScheme.secondary,
+                        ],
+                        transform: const GradientRotation(
+                          45 * 3.1415927 / 180,
+                        ), // Rotate the gradient by 45 degrees
+                      ),
+                      borderRadius: BorderRadius.circular(18.0),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.shade400,
+                          spreadRadius: 2,
+                          blurRadius: 5,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Total Spent',
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Theme.of(context).colorScheme.onSurface,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          '฿${totalSpent.toStringAsFixed(0)}',
+                          style: TextStyle(
+                            fontSize: 30,
+                            fontWeight: FontWeight.bold,
+                            color: Theme.of(context).colorScheme.onSurface,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 10),
-                  Text(
-                    '฿${totalSpent.toStringAsFixed(0)}',
-                    style: TextStyle(
-                      fontSize: 30,
-                      fontWeight: FontWeight.bold,
-                      color: Theme.of(context).colorScheme.onSurface,
-                    ),
-                  ),
+                  Container(color: Colors.grey.shade100),
                 ],
               ),
             ),
-            const SizedBox(height: 20),
             Container(
               color: Colors.grey.shade100,
               padding: EdgeInsets.all(6.0),
@@ -179,6 +187,8 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 15),
             Expanded(
               child: ListView.builder(
+                // physics: const ClampingScrollPhysics(),
+                // clipBehavior: Clip.hardEdge,
                 itemCount: transactionsData.length,
                 itemBuilder: (context, index) {
                   return Padding(
