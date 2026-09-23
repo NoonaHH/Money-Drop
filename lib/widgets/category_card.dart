@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../models/category_data.dart';
+import '../models/category_summary.dart';
 
 class CategoryCard extends StatelessWidget {
   final CategorySummary category;
@@ -30,6 +30,7 @@ class CategoryCard extends StatelessWidget {
             alignment: Alignment.topCenter,
             child: Text(
               category.title,
+              // "Food",
               style: const TextStyle(fontSize: 12, color: Colors.black),
             ),
           ),

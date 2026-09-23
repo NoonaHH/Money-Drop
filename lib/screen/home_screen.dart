@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:money_drop/widgets/category_card.dart';
 
-import '../models/category_data.dart';
+import '../models/category_summary.dart';
 import '../models/transactions_data.dart';
+import '../utils/category_utils.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -12,7 +14,11 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  late final CategorySummary category;
+  List<CategorySummary> get categoryData => getCategoryTotals(transactionsData);
+  final totalSpent = transactionsData.fold<double>(
+    0,
+    (sum, t) => sum + t.amount,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -123,7 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    '฿2,345',
+                    '฿${totalSpent.toStringAsFixed(0)}',
                     style: TextStyle(
                       fontSize: 30,
                       fontWeight: FontWeight.bold,
@@ -185,8 +191,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       leading: CircleAvatar(
                         backgroundColor: Colors.white,
                         child: Icon(
-                          transactionsData[index].icon,
-                          color: transactionsData[index].color,
+                          transactionsData[index].category.icon,
+                          color: transactionsData[index].category.color,
                         ),
                       ),
                       title: Text(
@@ -194,7 +200,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         style: TextStyle(fontSize: 14, color: Colors.black),
                       ),
                       subtitle: Text(
-                        transactionsData[index].date,
+                        DateFormat('EEE, hh:mm a')
+                            .format(transactionsData[index].date),
                         style: TextStyle(
                           fontSize: 12,
                           color: Theme.of(context).colorScheme.onSurface,
