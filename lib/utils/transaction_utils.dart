@@ -1,7 +1,7 @@
 import '../models/daily_total.dart';
-import '../models/transactions.dart';
+import '../models/transaction.dart';
 
-List<DailyTotal> getLast7DaysTotals(List<Transaction> transactions) {
+List<DailyTotal> getLast7DaysTotals(List<Transaction> transaction) {
   final today = DateTime.now();
   final startOfToday = DateTime(today.year, today.month, today.day);
 
@@ -12,7 +12,7 @@ List<DailyTotal> getLast7DaysTotals(List<Transaction> transactions) {
   );
 
   return last7Days.map((day) {
-    final total = transactions
+    final total = transaction
         .where(
           (t) =>
               t.date.year == day.year &&
