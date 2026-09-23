@@ -1,69 +1,77 @@
-import 'package:flutter/material.dart';
-
-class Transaction {
-  final IconData icon;
-  final Color color;
-  final String title;
-  final double amount;
-  final String date;
-
-  const Transaction({
-    required this.icon,
-    required this.color,
-    required this.title,
-    required this.amount,
-    required this.date,
-  });
-}
+import 'category.dart';
+import 'transactions.dart';
 
 List<Transaction> transactionsData = [
   Transaction(
-    icon: Icons.fastfood,
-    color: Colors.blue.shade700,
+    category: Category.food,
     title: 'Matcha Latte',
     amount: 150.0,
-    date: 'Mon, 04:25 PM',
+    date: DateTime(2026, 9, 21, 16, 25),
   ),
   Transaction(
-    icon: Icons.fastfood,
-    color: Colors.blue.shade700,
+    category: Category.food,
     title: 'Burger',
     amount: 250.0,
-    date: 'Mon, 04:20 PM',
+    date: DateTime(2026, 9, 21, 16, 20),
   ),
   Transaction(
-    icon: Icons.shopping_cart,
-    color: Colors.orange.shade700,
+    category: Category.shopping,
     title: 'Skincare',
     amount: 345.0,
-    date: 'Mon, 04:05 PM',
+    date: DateTime(2026, 9, 21, 16, 5),
   ),
   Transaction(
-    icon: Icons.fastfood,
-    color: Colors.blue.shade700,
+    category: Category.food,
     title: 'Donuts',
     amount: 600.0,
-    date: 'Mon, 04:00 PM',
+    date: DateTime(2026, 9, 21, 16, 0),
   ),
   Transaction(
-    icon: Icons.directions_bus,
-    color: Colors.green.shade700,
+    category: Category.transit,
     title: 'BTS Ticket',
     amount: 300.0,
-    date: 'Mon, 03:20 PM',
+    date: DateTime(2026, 9, 21, 15, 20),
   ),
   Transaction(
-    icon: Icons.shopping_cart,
-    color: Colors.orange.shade700,
+    category: Category.shopping,
     title: 'Clothes',
     amount: 200.0,
-    date: 'Mon, 01:25 PM',
+    date: DateTime(2026, 9, 21, 13, 25),
   ),
   Transaction(
-    icon: Icons.pending_rounded,
-    color: Colors.purple.shade600,
+    category: Category.other,
     title: 'Water Bill',
     amount: 500.0,
-    date: 'Mon, 01:10 PM',
+    date: DateTime(2026, 9, 21, 13, 10),
+  ),
+  Transaction(
+    category: Category.food,
+    title: 'Burger',
+    amount: 250.0,
+    date: DateTime(2026, 9, 20, 16, 20),
+  ),
+  Transaction(
+    category: Category.food,
+    title: 'Coffee',
+    amount: 250.0,
+    date: DateTime(2026, 9, 20, 12, 20),
+  ),
+  Transaction(
+    category: Category.food,
+    title: 'Pasta',
+    amount: 350.0,
+    date: DateTime(2026, 9, 19, 16, 20),
+  ),
+  Transaction(
+    category: Category.transit,
+    title: 'Grab car',
+    amount: 320.0,
+    date: DateTime(2026, 9, 17, 16, 20),
+  ),
+  Transaction(
+    category: Category.food,
+    title: 'Pizza',
+    amount: 350.0,
+    date: DateTime(2026, 9, 10, 12, 10),
   ),
 ];
