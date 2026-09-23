@@ -1,6 +1,6 @@
 import '../models/category.dart';
 import '../models/category_summary.dart';
-import '../models/transactions.dart';
+import '../models/transaction.dart';
 
 List<CategorySummary> getCategoryTotals(List<Transaction> transactions) {
   final totals = <Category, double>{};

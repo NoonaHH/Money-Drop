@@ -1,5 +1,5 @@
 import 'category.dart';
-import 'transactions.dart';
+import 'transaction.dart';
 
 List<Transaction> transactionsData = [
   Transaction(

@@ -1,7 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
-import '../models/transactions.dart';
+import '../models/transaction.dart';
 import '../utils/transaction_utils.dart';
 
 class WeeklyBarChart extends StatefulWidget {
