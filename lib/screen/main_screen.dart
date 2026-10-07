@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_drop/screen/report_screen.dart';
 
+import 'add_expense.dart';
 import 'home_screen.dart';
 
 class MainScreen extends StatefulWidget {
@@ -13,10 +14,7 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
 
-  static const List<Widget> _widgetOptions = <Widget>[
-    HomeScreen(),
-    ReportScreen(),
-  ];
+  List<Widget> get _widgetOptions => [HomeScreen(), ReportScreen()];
 
   @override
   Widget build(BuildContext context) {
@@ -33,8 +31,6 @@ class _MainScreenState extends State<MainScreen> {
           backgroundColor: Colors.white,
           currentIndex: _selectedIndex,
           selectedItemColor: Colors.green.shade900,
-          // showSelectedLabels: true,
-          // showUnselectedLabels: false,
           elevation: 3,
           items: const [
             BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
@@ -47,7 +43,22 @@ class _MainScreenState extends State<MainScreen> {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () async {
+          await showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            sheetAnimationStyle: AnimationStyle(
+              curve: Curves.easeInOut,
+              reverseCurve: Curves.easeInOut,
+              duration: const Duration(milliseconds: 400),
+              reverseDuration: const Duration(milliseconds: 350),
+            ),
+            backgroundColor: Colors.transparent,
+            builder: (context) => const AddExpense(),
+          );
+          if (!mounted) return;
+          setState(() {});
+        },
 
         shape: const CircleBorder(),
         child: Container(
