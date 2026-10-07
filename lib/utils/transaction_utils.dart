@@ -5,7 +5,6 @@ List<DailyTotal> getLast7DaysTotals(List<Transaction> transaction) {
   final today = DateTime.now();
   final startOfToday = DateTime(today.year, today.month, today.day);
 
-  // สร้างวันที่ 7 วันล่าสุด เรียงจากเก่าสุดไปใหม่สุด (รวมวันนี้)
   final last7Days = List.generate(
     7,
     (i) => startOfToday.subtract(Duration(days: 6 - i)),
@@ -22,4 +21,10 @@ List<DailyTotal> getLast7DaysTotals(List<Transaction> transaction) {
         .fold<double>(0, (sum, t) => sum + t.amount);
     return DailyTotal(date: day, total: total);
   }).toList();
+}
+
+List<Transaction> getSortedTransactions(List<Transaction> transactions) {
+  final sorted = List<Transaction>.from(transactions);
+  sorted.sort((a, b) => b.date.compareTo(a.date));
+  return sorted;
 }

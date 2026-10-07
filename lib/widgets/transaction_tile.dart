@@ -1,0 +1,49 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import '../models/transaction.dart';
+
+class TransactionTile extends StatelessWidget {
+  const TransactionTile({super.key, required this.transaction});
+
+  final Transaction transaction;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4.0),
+      child: ListTile(
+        tileColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(15.0),
+        ),
+        leading: CircleAvatar(
+          backgroundColor: Colors.white,
+          child: Icon(
+            transaction.category.icon,
+            color: transaction.category.color,
+          ),
+        ),
+        title: Text(
+          transaction.title,
+          style: TextStyle(fontSize: 14, color: Colors.black),
+        ),
+        subtitle: Text(
+          DateFormat('EEE, hh:mm a').format(transaction.date),
+          style: TextStyle(
+            fontSize: 12,
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
+        ),
+        trailing: Text(
+          '-฿${transaction.amount.toStringAsFixed(0)}',
+          style: TextStyle(
+            fontSize: 13,
+            color: Colors.red.shade800,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+    );
+  }
+}
