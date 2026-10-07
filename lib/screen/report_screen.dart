@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../models/category_summary.dart';
 import '../models/transactions_data.dart';
 import '../utils/category_utils.dart';
 import '../widgets/category_legend_list.dart';
@@ -17,7 +18,7 @@ class ReportScreen extends StatefulWidget {
 class _ReportScreenState extends State<ReportScreen> {
   int touchedIndex = 0;
 
-  final categoryData = getCategoryTotals(transactionsData);
+  List<CategorySummary> get categoryData => getCategoryTotals(transactionsData);
   double get total => categoryData.fold<double>(0, (sum, c) => sum + c.amount);
 
   int touchedBarIndex = -1;
@@ -34,13 +35,13 @@ class _ReportScreenState extends State<ReportScreen> {
                 'Insights',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
-              const SizedBox(height: 5),
+              const SizedBox(height: 25),
               SpendingPieChart(categories: categoryData),
-              const SizedBox(height: 5),
+              const SizedBox(height: 28),
               MonthlyTotalHeader(total: total),
-              const SizedBox(height: 5),
-              CategoryLegendList(categories: categoryData),
               const SizedBox(height: 10),
+              CategoryLegendList(categories: categoryData),
+              const SizedBox(height: 15),
               const Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
@@ -50,7 +51,7 @@ class _ReportScreenState extends State<ReportScreen> {
               ),
               const SizedBox(height: 5),
               WeeklyBarChart(transactions: transactionsData),
-              const SizedBox(height: 10),
+              const SizedBox(height: 15),
             ],
           ),
         ),
