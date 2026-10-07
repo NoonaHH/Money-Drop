@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:money_drop/widgets/category_card.dart';
 
 import '../models/category_summary.dart';
+import '../models/transaction.dart';
 import '../models/transactions_data.dart';
 import '../utils/category_utils.dart';
+import '../utils/transaction_utils.dart';
+import '../widgets/transaction_tile.dart';
+import 'transactions_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,10 +18,12 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   List<CategorySummary> get categoryData => getCategoryTotals(transactionsData);
-  final totalSpent = transactionsData.fold<double>(
-    0,
-    (sum, t) => sum + t.amount,
-  );
+
+  List<Transaction> get sortedTransactions =>
+      getSortedTransactions(transactionsData);
+
+  double get totalSpent =>
+      transactionsData.fold<double>(0, (sum, t) => sum + t.amount);
 
   @override
   Widget build(BuildContext context) {
@@ -102,9 +107,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
-                          Color(0xFFe9ddc1),
-                          Color(0xFFe7c880),
-                          Color(0xFFa1c181),
+                          Theme.of(context).colorScheme.tertiary,
+                          Theme.of(context).colorScheme.tertiary,
+                          Theme.of(context).colorScheme.secondary,
                           Theme.of(context).colorScheme.secondary,
                         ],
                         transform: const GradientRotation(
@@ -143,8 +148,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 10),
-                  Container(color: Colors.grey.shade100),
+                  const SizedBox(height: 20),
                 ],
               ),
             ),
@@ -175,7 +179,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              const TransactionsDetailScreen(),
+                        ),
+                      );
+                    },
                     child: Text(
                       'See All',
                       style: TextStyle(fontSize: 14, color: Colors.blue),
@@ -184,50 +196,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: 15),
+            const SizedBox(height: 20),
             Expanded(
               child: ListView.builder(
-                // physics: const ClampingScrollPhysics(),
-                // clipBehavior: Clip.hardEdge,
-                itemCount: transactionsData.length,
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4.0),
-                    child: ListTile(
-                      tileColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.0),
-                      ),
-                      leading: CircleAvatar(
-                        backgroundColor: Colors.white,
-                        child: Icon(
-                          transactionsData[index].category.icon,
-                          color: transactionsData[index].category.color,
-                        ),
-                      ),
-                      title: Text(
-                        transactionsData[index].title,
-                        style: TextStyle(fontSize: 14, color: Colors.black),
-                      ),
-                      subtitle: Text(
-                        DateFormat('EEE, hh:mm a')
-                            .format(transactionsData[index].date),
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Theme.of(context).colorScheme.onSurface,
-                        ),
-                      ),
-                      trailing: Text(
-                        '-฿${transactionsData[index].amount}',
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: Colors.red.shade800,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  );
-                },
+                itemCount: sortedTransactions.length,
+                itemBuilder: (context, index) =>
+                    TransactionTile(transaction: sortedTransactions[index]),
               ),
             ),
           ],
