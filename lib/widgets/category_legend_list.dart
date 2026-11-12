@@ -13,7 +13,7 @@ class CategoryLegendList extends StatelessWidget {
 
     return Column(
       children: categories.map((c) {
-        final percentage = (c.amount / total) * 100;
+        final percentage = total == 0 ? 0.0 : (c.amount / total) * 100;
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 6.0),
           child: Row(
@@ -29,7 +29,7 @@ class CategoryLegendList extends StatelessWidget {
               const SizedBox(width: 10),
               Text(c.title),
               const Spacer(),
-              Text('${percentage.toStringAsFixed(0)}%'),
+              Text(total == 0 ? '-' : '${percentage.toStringAsFixed(0)}%'),
             ],
           ),
         );

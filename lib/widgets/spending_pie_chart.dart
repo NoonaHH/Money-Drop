@@ -50,6 +50,17 @@ class _SpendingPieChartState extends State<SpendingPieChart> {
   List<PieChartSectionData> _showingSections() {
     final total = widget.categories.fold<double>(0, (sum, c) => sum + c.amount);
 
+    if (total == 0) {
+      return [
+        PieChartSectionData(
+          color: Colors.blueGrey.shade200,
+          value: 1,
+          title: 'No Data',
+          radius: 100,
+        ),
+      ];
+    }
+
     return List.generate(widget.categories.length, (i) {
       final category = widget.categories[i];
       final isTouched = i == touchedIndex;
