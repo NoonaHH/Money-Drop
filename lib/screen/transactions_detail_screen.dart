@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
 
 import '../models/transaction.dart';
-import '../models/transactions_data.dart';
-import '../utils/transaction_utils.dart';
+import '../services/expense_repository.dart';
 import '../widgets/transaction_tile.dart';
 
-class TransactionsDetailScreen extends StatelessWidget {
+class TransactionsDetailScreen extends StatefulWidget {
   const TransactionsDetailScreen({super.key});
 
-  List<Transaction> get sortedTransactions =>
-      getSortedTransactions(transactionsData);
+  @override
+  State<TransactionsDetailScreen> createState() =>
+      _TransactionsDetailScreenState();
+}
+
+class _TransactionsDetailScreenState extends State<TransactionsDetailScreen> {
+  late final Stream<List<Transaction>> _stream = ExpenseRepository()
+      .watchExpenses();
 
   @override
   Widget build(BuildContext context) {
@@ -18,17 +23,36 @@ class TransactionsDetailScreen extends StatelessWidget {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: ListView.builder(
-                  itemCount: sortedTransactions.length,
-                  itemBuilder: (context, index) =>
-                      TransactionTile(transaction: sortedTransactions[index]),
-                ),
-              ),
-            ],
+          child: StreamBuilder<List<Transaction>>(
+            stream: _stream,
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                return Center(
+                  child: Text('Something went wrong\n${snapshot.error}'),
+                );
+              }
+              if (!snapshot.hasData) {
+                return const Center(child: CircularProgressIndicator());
+              }
+
+              final transactions = snapshot.data!;
+              if (transactions.isEmpty) {
+                return const Center(child: Text('No transactions yet'));
+              }
+
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: ListView.builder(
+                      itemCount: transactions.length,
+                      itemBuilder: (context, index) =>
+                          TransactionTile(transaction: transactions[index]),
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),
