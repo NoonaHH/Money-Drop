@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:money_drop/services/expense_repository.dart';
 
 import '../models/category.dart';
 import '../models/transaction.dart';
-import '../models/transactions_data.dart';
 
 class AddExpense extends StatefulWidget {
   const AddExpense({super.key});
@@ -20,6 +20,8 @@ class _AddExpenseState extends State<AddExpense> {
   DateTime _selectedDateTime = DateTime.now();
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  final _repo = ExpenseRepository();
 
   @override
   Widget build(BuildContext context) {
@@ -258,24 +260,34 @@ class _AddExpenseState extends State<AddExpense> {
     });
   }
 
-  void _submitExpense() {
+  Future<void> _submitExpense() async {
     if (!_formKey.currentState!.validate()) return;
-
-    final description = _descriptionController.text.trim();
-    final amount = double.parse(_amountController.text.trim());
 
     final newTransaction = Transaction(
       category: _selectedCategory!,
-      title: description,
-      amount: amount,
+      title: _descriptionController.text.trim(),
+      amount: double.parse(_amountController.text.trim()),
       date: _selectedDateTime,
+      id: '',
     );
 
-    setState(() {
-      transactionsData.add(newTransaction);
-    });
+    final messenger = ScaffoldMessenger.of(context);
 
-    Navigator.of(context).pop();
+    try {
+      _repo.addExpense(newTransaction).catchError((Object e) {
+        messenger.showSnackBar(
+          const SnackBar(content: Text('Could not save expense')),
+        );
+      });
+      if (!mounted) return;
+      Navigator.of(context).pop();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Could not save expense')));
+      Navigator.of(context).pop();
+    }
   }
 
   @override
