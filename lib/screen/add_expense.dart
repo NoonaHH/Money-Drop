@@ -7,7 +7,9 @@ import '../models/category.dart';
 import '../models/transaction.dart';
 
 class AddExpense extends StatefulWidget {
-  const AddExpense({super.key});
+  const AddExpense({super.key, this.initial});
+
+  final Transaction? initial;
 
   @override
   State<AddExpense> createState() => _AddExpenseState();
@@ -22,6 +24,22 @@ class _AddExpenseState extends State<AddExpense> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   final _repo = ExpenseRepository.forCurrentUser();
+
+  bool get _isEditing => widget.initial != null;
+
+  @override
+  void initState() {
+    super.initState();
+    final t = widget.initial;
+    if (t != null) {
+      _descriptionController.text = t.title;
+      _amountController.text = t.amount == t.amount.roundToDouble()
+          ? t.amount.toStringAsFixed(0)
+          : t.amount.toString();
+      _selectedCategory = t.category;
+      _selectedDateTime = t.date;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,8 +68,8 @@ class _AddExpenseState extends State<AddExpense> {
                 key: _formKey,
                 child: Column(
                   children: [
-                    const Text(
-                      'Expense',
+                    Text(
+                      _isEditing ? 'Edit Expense' : 'Add Expense',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -104,8 +122,9 @@ class _AddExpenseState extends State<AddExpense> {
                       alignedDropdown: true,
                       child: DropdownButtonFormField<Category>(
                         isExpanded: true,
+                        initialValue: _selectedCategory,
                         borderRadius: BorderRadius.circular(12.0),
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           labelText: 'Category',
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.all(
@@ -185,8 +204,8 @@ class _AddExpenseState extends State<AddExpense> {
                             borderRadius: BorderRadius.circular(26),
                           ),
                         ),
-                        child: const Text(
-                          'Add',
+                        child: Text(
+                          _isEditing ? 'Save' : 'Add',
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
@@ -260,34 +279,29 @@ class _AddExpenseState extends State<AddExpense> {
     });
   }
 
-  Future<void> _submitExpense() async {
+  void _submitExpense() {
     if (!_formKey.currentState!.validate()) return;
 
-    final newTransaction = Transaction(
+    final expense = Transaction(
+      id: widget.initial?.id,
       category: _selectedCategory!,
       title: _descriptionController.text.trim(),
       amount: double.parse(_amountController.text.trim()),
       date: _selectedDateTime,
-      id: '',
     );
 
     final messenger = ScaffoldMessenger.of(context);
+    final Future<void> request = _isEditing
+        ? _repo.updateExpense(expense)
+        : _repo.addExpense(expense);
 
-    try {
-      _repo.addExpense(newTransaction).catchError((Object e) {
-        messenger.showSnackBar(
-          const SnackBar(content: Text('Could not save expense')),
-        );
-      });
-      if (!mounted) return;
-      Navigator.of(context).pop();
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Could not save expense')));
-      Navigator.of(context).pop();
-    }
+    request.catchError((Object e) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Could not save expense')),
+      );
+    });
+
+    Navigator.of(context).pop();
   }
 
   @override
