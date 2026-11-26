@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../models/transaction.dart';
+import '../utils/format_utils.dart';
 
 class TransactionTile extends StatelessWidget {
   const TransactionTile({super.key, required this.transaction, this.onTap});
@@ -38,7 +39,7 @@ class TransactionTile extends StatelessWidget {
           ),
         ),
         trailing: Text(
-          '-฿${transaction.amount.toStringAsFixed(0)}',
+          '-${formatBaht(transaction.amount)}',
           style: TextStyle(
             fontSize: 13,
             color: Colors.red.shade800,

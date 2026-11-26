@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/category_summary.dart';
+import '../utils/format_utils.dart';
 
 class CategoryCard extends StatelessWidget {
   final CategorySummary category;
@@ -45,7 +46,7 @@ class CategoryCard extends StatelessWidget {
             ),
           ),
           Text(
-            '฿${category.amount.toStringAsFixed(0)}',
+            ' ${formatBaht(category.amount)}',
             style: const TextStyle(
               fontSize: 12,
               color: Colors.black,

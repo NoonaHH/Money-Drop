@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../utils/format_utils.dart';
+
 class MonthlyTotalHeader extends StatelessWidget {
   const MonthlyTotalHeader({super.key, required this.total});
 
@@ -12,7 +14,7 @@ class MonthlyTotalHeader extends StatelessWidget {
       children: [
         Text('This month', style: TextStyle(color: Colors.grey.shade600)),
         Text(
-          '฿${total.toStringAsFixed(0)}',
+          ' ${formatBaht(total)}',
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
       ],
