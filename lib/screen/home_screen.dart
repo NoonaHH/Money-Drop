@@ -18,8 +18,8 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  late final Stream<List<Transaction>> _stream = ExpenseRepository()
-      .watchExpenses();
+  late final Stream<List<Transaction>> _stream =
+      ExpenseRepository.forCurrentUser().watchExpenses();
 
   @override
   Widget build(BuildContext context) {
