@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validExpense(d) {
+      return d.keys().hasOnly(['title', 'amount', 'category', 'date'])
+        && d.keys().hasAll(['title', 'amount', 'category', 'date'])
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 100
+        && d.amount is number && d.amount > 0
+        && d.category in ['food', 'transit', 'shopping', 'other']
+        && d.date is timestamp;
+    }
+
+    match /users/{uid}/expenses/{expenseId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validExpense(request.resource.data);
+    }
+  }
+}

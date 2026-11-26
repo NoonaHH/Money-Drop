@@ -1,9 +1,25 @@
 import 'package:cloud_firestore/cloud_firestore.dart' hide Transaction;
+import 'package:firebase_auth/firebase_auth.dart';
 
 import '../models/transaction.dart';
 
 class ExpenseRepository {
-  final _col = FirebaseFirestore.instance.collection('expenses');
+  ExpenseRepository({required this.uid, FirebaseFirestore? firestore})
+    : _db = firestore ?? FirebaseFirestore.instance;
+
+  factory ExpenseRepository.forCurrentUser() {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      throw StateError('ExpenseRepository used before sign-in');
+    }
+    return ExpenseRepository(uid: user.uid);
+  }
+
+  final String uid;
+  final FirebaseFirestore _db;
+
+  CollectionReference<Map<String, dynamic>> get _col =>
+      _db.collection('users').doc(uid).collection('expenses');
 
   Stream<List<Transaction>> watchExpenses() {
     return _col

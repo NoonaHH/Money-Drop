@@ -46,3 +46,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Xcode build output and editor settings
+ios/build/
+.vscode/

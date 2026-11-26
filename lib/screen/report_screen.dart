@@ -18,8 +18,8 @@ class ReportScreen extends StatefulWidget {
 }
 
 class _ReportScreenState extends State<ReportScreen> {
-  late final Stream<List<Transaction>> _stream = ExpenseRepository()
-      .watchExpenses();
+  late final Stream<List<Transaction>> _stream =
+      ExpenseRepository.forCurrentUser().watchExpenses();
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +39,6 @@ class _ReportScreenState extends State<ReportScreen> {
             }
             final transactions = snapshot.data!;
 
-            // ไม่มีข้อมูล -> ยอดเป็น 0, มีข้อมูล -> เฉพาะหมวดที่มียอด
             final categoryData = transactions.isEmpty
                 ? Category.values
                       .map((c) => CategorySummary(category: c, amount: 0))

@@ -13,7 +13,7 @@ class TransactionsDetailScreen extends StatefulWidget {
 }
 
 class _TransactionsDetailScreenState extends State<TransactionsDetailScreen> {
-  late final Stream<List<Transaction>> _stream = ExpenseRepository()
+  late final Stream<List<Transaction>> _stream = ExpenseRepository(uid: '')
       .watchExpenses();
 
   @override
