@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/expense_repository.dart';
+import '../utils/format_utils.dart';
 import '../widgets/category_card.dart';
 
 import '../models/category.dart';
@@ -177,7 +178,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ),
                                   const SizedBox(height: 10),
                                   Text(
-                                    '฿${totalSpent.toStringAsFixed(0)}',
+                                    '-${formatBaht(totalSpent)}',
                                     style: TextStyle(
                                       fontSize: 30,
                                       fontWeight: FontWeight.bold,

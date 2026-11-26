@@ -5,6 +5,7 @@ import '../models/category_summary.dart';
 import '../models/transaction.dart';
 import '../services/expense_repository.dart';
 import '../utils/category_utils.dart';
+import '../utils/transaction_utils.dart';
 import '../widgets/category_legend_list.dart';
 import '../widgets/monthly_total_header.dart';
 import '../widgets/spending_pie_chart.dart';
@@ -39,11 +40,16 @@ class _ReportScreenState extends State<ReportScreen> {
             }
             final transactions = snapshot.data!;
 
-            final categoryData = transactions.isEmpty
+            final monthTransactions = filterByMonth(
+              transactions,
+              DateTime.now(),
+            );
+
+            final categoryData = monthTransactions.isEmpty
                 ? Category.values
                       .map((c) => CategorySummary(category: c, amount: 0))
                       .toList()
-                : getCategoryTotals(transactions);
+                : getCategoryTotals(monthTransactions);
 
             final total = categoryData.fold<double>(
               0,

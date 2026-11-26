@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:money_drop/services/expense_repository.dart';
+import 'package:flutter/services.dart';
 
 import '../models/category.dart';
 import '../models/transaction.dart';
@@ -26,6 +27,8 @@ class _AddExpenseState extends State<AddExpense> {
   final _repo = ExpenseRepository.forCurrentUser();
 
   bool get _isEditing => widget.initial != null;
+
+  bool _saving = false;
 
   @override
   void initState() {
@@ -84,9 +87,10 @@ class _AddExpenseState extends State<AddExpense> {
                           borderRadius: BorderRadius.all(Radius.circular(8.0)),
                         ),
                       ),
+                      inputFormatters: [LengthLimitingTextInputFormatter(100)],
                       // keyboardType: TextInputType.text,
                       validator: (value) {
-                        if (value == null || value.isEmpty) {
+                        if (value == null || value.trim().isEmpty) {
                           return 'Please enter an Description';
                         }
 
@@ -105,15 +109,27 @@ class _AddExpenseState extends State<AddExpense> {
                           borderRadius: BorderRadius.all(Radius.circular(8.0)),
                         ),
                       ),
-                      keyboardType: TextInputType.number,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(
+                          RegExp(r'^\d*\.?\d{0,2}'),
+                        ),
+                      ],
                       validator: (value) {
-                        if (value == null || value.isEmpty) {
+                        final amount = double.tryParse((value ?? '').trim());
+                        if (amount == null) {
                           return 'Please enter an amount';
                         }
-                        if (num.tryParse(value) == null) {
-                          return 'Please enter a valid number';
+                        if (amount <= 0) {
+                          return 'Amount must be greater than 0';
                         }
-                        return null;
+                        if (amount > 10000000) {
+                          return 'Amount is too large';
+                        } else {
+                          return null;
+                        }
                       },
                       controller: _amountController,
                     ),
@@ -196,7 +212,7 @@ class _AddExpenseState extends State<AddExpense> {
                         ],
                       ),
                       child: ElevatedButton(
-                        onPressed: _submitExpense,
+                        onPressed: _saving ? null : _submitExpense,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.transparent,
                           shadowColor: Colors.transparent,
@@ -225,6 +241,11 @@ class _AddExpenseState extends State<AddExpense> {
   }
 
   Future<void> _pickDateTime() async {
+    final now = DateTime.now();
+    final oneYearAgo = DateTime(now.year - 1, now.month, now.day);
+    final initial = _selectedDateTime.isAfter(now) ? now : _selectedDateTime;
+    final minimum = initial.isBefore(oneYearAgo) ? initial : oneYearAgo;
+
     final dateTime = await showCupertinoModalPopup(
       context: context,
       builder: (BuildContext context) {
@@ -238,7 +259,9 @@ class _AddExpenseState extends State<AddExpense> {
                   height: 250,
                   child: CupertinoDatePicker(
                     mode: CupertinoDatePickerMode.dateAndTime,
-                    initialDateTime: _selectedDateTime,
+                    initialDateTime: initial,
+                    minimumDate: minimum,
+                    maximumDate: now,
                     onDateTimeChanged: (DateTime newDateTime) {
                       setState(() {
                         _selectedDateTime = newDateTime;
@@ -280,7 +303,9 @@ class _AddExpenseState extends State<AddExpense> {
   }
 
   void _submitExpense() {
+    if (_saving) return;
     if (!_formKey.currentState!.validate()) return;
+    setState(() => _saving = true);
 
     final expense = Transaction(
       id: widget.initial?.id,
