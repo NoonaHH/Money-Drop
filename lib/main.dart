@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'screen/main_screen.dart';
+import 'screen/auth_gate.dart';
 
 import 'package:firebase_core/firebase_core.dart';
 
@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
           outline: Colors.grey.shade400,
         ),
       ),
-      home: const MainScreen(),
+      home: const AuthGate(),
     );
   }
 }

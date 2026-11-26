@@ -21,7 +21,7 @@ class _AddExpenseState extends State<AddExpense> {
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  final _repo = ExpenseRepository();
+  final _repo = ExpenseRepository.forCurrentUser();
 
   @override
   Widget build(BuildContext context) {
