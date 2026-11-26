@@ -29,4 +29,22 @@ class ExpenseRepository {
   }
 
   Future<void> addExpense(Transaction t) => _col.add(t.toMap());
+
+  Future<void> deleteExpense(String id) => _col.doc(id).delete();
+
+  Future<void> updateExpense(Transaction t) {
+    final id = t.id;
+    if (id == null) {
+      throw ArgumentError('Cannot update an expense without an id');
+    }
+    return _col.doc(id).update(t.toMap());
+  }
+
+  Future<void> restoreExpense(Transaction t) {
+    final id = t.id;
+    if (id == null) {
+      throw ArgumentError('Cannot restore an expense without an id');
+    }
+    return _col.doc(id).set(t.toMap());
+  }
 }
