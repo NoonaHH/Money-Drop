@@ -28,3 +28,13 @@ List<Transaction> getSortedTransactions(List<Transaction> transactions) {
   sorted.sort((a, b) => b.date.compareTo(a.date));
   return sorted;
 }
+
+bool isSameMonth(DateTime a, DateTime b) =>
+    a.year == b.year && a.month == b.month;
+
+List<Transaction> filterByMonth(
+  List<Transaction> transactions,
+  DateTime month,
+) {
+  return transactions.where((t) => isSameMonth(t.date, month)).toList();
+}
