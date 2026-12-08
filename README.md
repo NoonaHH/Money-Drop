@@ -19,9 +19,8 @@
 <p align="center">
   <img src="docs/screenshots/splash.png" width="19%" alt="Splash">
   <img src="docs/screenshots/home.png" width="19%" alt="Home">
-  <img src="docs/screenshots/report.png" width="19%" alt="Insights">
-  <img src="docs/screenshots/add-expense.png" width="19%" alt="Add expense">
-  <img src="docs/screenshots/detail.png" width="19%" alt="All transactions">
+  <img src="docs/screenshots/insights.png" width="19%" alt="Insights">
+  <img src="docs/screenshots/addexpense.png" width="19%" alt="Add expense">
 </p>
 
 ## Why I built it
