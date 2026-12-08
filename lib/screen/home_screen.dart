@@ -168,7 +168,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Total Spent',
+                                    'Total Spent (all time)',
                                     style: TextStyle(
                                       fontSize: 16,
                                       color: Theme.of(context)
@@ -178,7 +178,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ),
                                   const SizedBox(height: 10),
                                   Text(
-                                    '-${formatBaht(totalSpent)}',
+                                    formatBaht(totalSpent),
                                     style: TextStyle(
                                       fontSize: 30,
                                       fontWeight: FontWeight.bold,

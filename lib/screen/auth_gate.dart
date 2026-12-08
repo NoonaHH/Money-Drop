@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import 'main_screen.dart';
+import 'splash_screen.dart';
 
 class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
@@ -14,10 +15,12 @@ class _AuthGateState extends State<AuthGate> {
   late Future<void> _signIn = _ensureSignedIn();
 
   Future<void> _ensureSignedIn() async {
+    final minSplash = Future<void>.delayed(const Duration(milliseconds: 1500));
     final auth = FirebaseAuth.instance;
     if (auth.currentUser == null) {
       await auth.signInAnonymously();
     }
+    await minSplash;
   }
 
   void _retry() {
@@ -31,13 +34,12 @@ class _AuthGateState extends State<AuthGate> {
     return FutureBuilder<void>(
       future: _signIn,
       builder: (context, snapshot) {
+        final Widget child;
         if (snapshot.connectionState != ConnectionState.done) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        }
-        if (snapshot.hasError) {
-          return Scaffold(
+          child = const SplashScreen(key: ValueKey('splash'));
+        } else if (snapshot.hasError) {
+          child = Scaffold(
+            key: const ValueKey('error'),
             body: Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
@@ -63,8 +65,13 @@ class _AuthGateState extends State<AuthGate> {
               ),
             ),
           );
+        } else {
+          child = const MainScreen(key: ValueKey('main'));
         }
-        return const MainScreen();
+        return AnimatedSwitcher(
+          duration: const Duration(milliseconds: 400),
+          child: child,
+        );
       },
     );
   }
