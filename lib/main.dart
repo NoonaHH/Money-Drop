@@ -18,7 +18,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Money Drop Demo',
+      debugShowCheckedModeBanner: false,
+      title: 'Money Drop',
       theme: ThemeData(
         colorScheme: ColorScheme.light(
           surface: const Color(0xFFF4F6F6),
